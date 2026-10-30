@@ -1,0 +1,54 @@
+/* Tampilan HP untuk semua peran (admin, guru BK, siswa, orang tua). Dimuat setelah SB Admin 2. */
+#navBackdrop { display: none; }
+
+@media (max-width: 767.98px) {
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-size: .95rem; }
+
+    /* Menu samping: tersembunyi, muncul sebagai laci saat tombol ☰ ditekan */
+    #accordionSidebar {
+        position: fixed; top: 0; bottom: 0; left: 0; z-index: 1060;
+        width: 16rem !important; min-height: 0; overflow-y: auto;
+        transform: translateX(-100%); transition: transform .2s ease;
+    }
+    body.nav-open #accordionSidebar { transform: none; box-shadow: 0 0 30px rgba(0,0,0,.35); }
+    body.nav-open { overflow: hidden; }
+    body.nav-open #navBackdrop { display: block; position: fixed; inset: 0; z-index: 1055; background: rgba(0,0,0,.45); }
+
+    #accordionSidebar .sidebar-brand { justify-content: flex-start; padding-left: 1rem; }
+    #accordionSidebar .sidebar-brand .sidebar-brand-text { display: inline !important; }
+    #accordionSidebar .sidebar-heading { text-align: left !important; padding: .75rem 1rem .25rem; }
+    #accordionSidebar .nav-item .nav-link { width: auto !important; text-align: left !important; padding: .85rem 1rem; }
+    #accordionSidebar .nav-item .nav-link i { font-size: 1rem; margin-right: .6rem; }
+    #accordionSidebar .nav-item .nav-link span { display: inline !important; font-size: .9rem !important; }
+
+    /* Bilah atas */
+    .topbar { height: 3.75rem; padding: 0 .75rem; }
+    .topbar h5 { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55vw; }
+    #sidebarToggleTop { display: inline-block !important; font-size: 1.2rem; padding: .5rem .75rem; }
+
+    /* Isi halaman */
+    .container-fluid { padding-left: .75rem; padding-right: .75rem; }
+    h1.h3 { font-size: 1.35rem; }
+    .card-header, .card-body { padding-left: 1rem; padding-right: 1rem; }
+    .card-header.d-flex { flex-wrap: wrap; gap: .5rem; }
+    .btn { padding-top: .5rem; padding-bottom: .5rem; }
+    .btn-sm { padding: .45rem .7rem; }
+    .form-control, .custom-select { font-size: 16px; min-height: 2.75rem; } /* cegah zoom otomatis di iPhone */
+
+    /* Pilihan jawaban asesmen/soal: area sentuh lebih luas */
+    .custom-control { min-height: 2.25rem; padding-top: .15rem; }
+    .custom-control-label { padding: .2rem 0; line-height: 1.5; }
+    .custom-control-label::before, .custom-control-label::after { top: .45rem; }
+
+    /* Data pribadi: label di atas, isi di bawah */
+    table.kv, table.kv tbody, table.kv tr, table.kv th, table.kv td { display: block; width: 100% !important; }
+    table.kv tr { padding: .35rem 0; border-bottom: 1px solid #f0f1f5; }
+    table.kv th { padding: 0 !important; font-size: .75rem; }
+    table.kv td { padding: 0 !important; word-break: break-word; }
+
+    /* Tabel lain: boleh digeser ke samping di dalam kartu, tidak melebarkan halaman */
+    table.table-bordered { display: block; overflow-x: auto; white-space: nowrap; }
+    .pagination { flex-wrap: wrap; justify-content: center; }
+    .footer { padding: 1rem 0 !important; }
+}
