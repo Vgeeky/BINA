@@ -33,6 +33,8 @@ class SiswaController extends Controller
             'materi' => $materi->take(4),
             'jumlahMateri' => $materi->count(),
             'materiSelesai' => $selesai,
+            'punyaKonseling' => $student->journals()->exists(),
+            'terakhirIsi' => $student->perkembangan()->latest('id')->value('created_at'),
         ]);
     }
 
@@ -113,6 +115,6 @@ class SiswaController extends Controller
 
         $user->forceFill(['password' => $data['password'], 'must_change_password' => false])->save();
 
-        return redirect()->route('siswa.dashboard')->with('success', 'Kata sandi berhasil diganti.');
+        return redirect()->route($user->dashboardRoute())->with('success', 'Kata sandi berhasil diganti.');
     }
 }

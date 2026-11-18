@@ -7,7 +7,7 @@
 
 @include('bk.partials.flash')
 
-<form method="POST" action="{{ $materi->exists ? route('bk.materi.update', $materi) : route('bk.materi.store') }}">
+<form method="POST" enctype="multipart/form-data" action="{{ $materi->exists ? route('bk.materi.update', $materi) : route('bk.materi.store') }}">
     @csrf
     @if($materi->exists) @method('PUT') @endif
 
@@ -46,18 +46,25 @@
                 </div>
             </div>
 
-            <div class="form-group">
-                <label for="ringkasan">Ringkasan singkat <span class="text-muted small">(tampil di daftar materi)</span></label>
-                <input id="ringkasan" name="ringkasan" value="{{ old('ringkasan', $materi->ringkasan) }}" class="form-control @error('ringkasan') is-invalid @enderror" maxlength="500">
-                @error('ringkasan') <div class="invalid-feedback">{{ $message }}</div> @enderror
-            </div>
-
             <div class="form-group mb-0">
-                <label for="isi">Isi materi</label>
-                <textarea id="isi" name="isi" rows="14" class="form-control @error('isi') is-invalid @enderror" required>{{ old('isi', $materi->isi) }}</textarea>
-                <div class="small text-muted mt-1">Teks biasa; baris kosong memisahkan paragraf.</div>
+                <label for="isi">Catatan untuk siswa <span class="text-muted small">(opsional)</span></label>
+                <textarea id="isi" name="isi" rows="4" class="form-control @error('isi') is-invalid @enderror" placeholder="Misalnya: petunjuk membaca materi, atau pesan singkat untuk siswa.">{{ old('isi', $materi->isi) }}</textarea>
                 @error('isi') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Berkas Materi (PDF, Word, Excel, PowerPoint)</h6></div>
+        <div class="card-body">
+            @if($materi->exists && $materi->berkas->isNotEmpty())
+                <div class="small text-muted mb-2">Sudah terlampir: {{ $materi->berkas->pluck('nama_asli')->implode(', ') }}. Hapus lewat halaman materi.</div>
+            @endif
+            <input type="file" name="berkas[]" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx"
+                   class="form-control-file @error('berkas') is-invalid @enderror">
+            <div class="small text-muted mt-2">PDF, Word, Excel, atau PowerPoint. Maksimal 10 berkas, masing-masing 10 MB. Boleh pilih lebih dari satu.</div>
+            @error('berkas') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
+            @foreach($errors->get('berkas.*') as $pesan) <div class="text-danger small mt-1">{{ $pesan[0] }}</div> @endforeach
         </div>
     </div>
 

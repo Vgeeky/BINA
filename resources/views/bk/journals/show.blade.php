@@ -69,6 +69,16 @@
     </div>
 </div>
 
+@php $ikut = $journal->perkembangan()->with('peninjau:id,name')->latest('id')->get(); @endphp
+<div class="card shadow mb-4">
+    <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Perkembangan Setelah Pertemuan Ini</h6></div>
+    @if($ikut->isEmpty())
+        <div class="card-body text-center text-muted small">Siswa belum mengisi perkembangan untuk pertemuan ini.</div>
+    @else
+        @include('bk.partials.perkembangan', ['items' => $ikut])
+    @endif
+</div>
+
 <div class="card shadow">
     <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Portal Orang Tua</h6></div>
     <div class="card-body">

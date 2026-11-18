@@ -20,6 +20,11 @@ class Materi extends Model
         return $this->hasMany(MateriSoal::class)->orderBy('urutan')->orderBy('id');
     }
 
+    public function berkas(): HasMany
+    {
+        return $this->hasMany(MateriBerkas::class)->orderBy('id');
+    }
+
     public function hasils(): HasMany
     {
         return $this->hasMany(MateriHasil::class);

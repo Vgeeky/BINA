@@ -24,8 +24,8 @@
     <div class="alert alert-warning">
         <strong>{{ $sb['baru'] ? 'Akun dibuat.' : 'Sandi disetel ulang.' }}</strong>
         Catat sekarang, sandi ini tidak akan ditampilkan lagi:<br>
-        Nama pengguna (NISN): <code class="h6">{{ $sb['nisn'] }}</code> &nbsp; Sandi awal: <code class="h6">{{ $sb['sandi'] }}</code><br>
-        <small>Siswa wajib menggantinya saat pertama masuk.</small>
+        Akun {{ $sb['untuk'] ?? 'siswa' }} — nama pengguna: <code class="h6">{{ $sb['username'] ?? $sb['nisn'] }}</code> &nbsp; Sandi awal: <code class="h6">{{ $sb['sandi'] }}</code><br>
+        <small>Wajib diganti saat pertama masuk.</small>
     </div>
 @endif
 
@@ -69,6 +69,22 @@
                         <i class="fas fa-key"></i> {{ $student->user ? 'Setel Ulang Sandi' : 'Buat Akun Siswa' }}
                     </button>
                 </form>
+
+                @php $waliAkun = \App\Support\AkunOrtu::wali($student); @endphp
+                <hr>
+                <div class="small mb-2">
+                    <strong>Akun orang tua:</strong>
+                    @if($waliAkun?->user_id) <span class="badge badge-success">Ada</span> <span class="text-muted">login: ortu{{ $student->nisn }}</span>
+                    @elseif($waliAkun) <span class="badge badge-secondary">Belum ada</span>
+                    @else <span class="text-muted">data orang tua belum diisi</span> @endif
+                </div>
+                @if($waliAkun)
+                    <form method="POST" action="{{ route('bk.students.akun-ortu', $student) }}"
+                          onsubmit="return confirm('{{ $waliAkun->user_id ? 'Setel ulang sandi orang tua?' : 'Buat akun orang tua?' }}')">
+                        @csrf
+                        <button class="btn btn-sm btn-outline-primary"><i class="fas fa-key"></i> {{ $waliAkun->user_id ? 'Setel Ulang Sandi Orang Tua' : 'Buat Akun Orang Tua' }}</button>
+                    </form>
+                @endif
             </div>
         </div>
 
@@ -87,16 +103,22 @@
                             @endif
                         </div>
                         @if(isset($asesmen[$jenis]))
-                            @if($jenis === 'kepribadian')
-                                <details class="mt-2"><summary class="small">Lihat hasil</summary><div class="mt-2">@include('partials.asesmen-hasil', ['jenis' => $jenis, 'hasil' => $asesmen[$jenis]])</div></details>
-                            @else
-                                <div class="small">{{ $asesmen[$jenis]->ringkasan }}</div>
-                                <details class="mt-1"><summary class="small">Rincian</summary><div class="mt-2">@include('partials.asesmen-hasil', ['jenis' => $jenis, 'hasil' => $asesmen[$jenis]])</div></details>
-                            @endif
+                            <div class="small">{{ $asesmen[$jenis]->ringkasan }}</div>
+                            <details class="mt-1"><summary class="small">Rincian</summary><div class="mt-2">@include('partials.asesmen-hasil', ['jenis' => $jenis, 'hasil' => $asesmen[$jenis]])</div></details>
                         @endif
                     </div>
                 @endforeach
             </div>
+        </div>
+
+        <div class="card shadow mb-4">
+            <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Perkembangan Setelah Konseling</h6></div>
+            @php $perkembangan = $student->perkembangan()->with(['journal:id,tanggal,pertemuan_ke', 'peninjau:id,name'])->latest('id')->get(); @endphp
+            @if($perkembangan->isEmpty())
+                <div class="card-body text-center text-muted small">Siswa belum mengisi catatan perkembangan.</div>
+            @else
+                @include('bk.partials.perkembangan', ['items' => $perkembangan])
+            @endif
         </div>
 
         <div class="card shadow mb-4">

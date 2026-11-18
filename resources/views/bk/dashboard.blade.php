@@ -24,10 +24,11 @@
             ['Buku Belum Lengkap', $bukuBelumLengkap, 'warning', 'fa-book-open', route('bk.students.index')],
             ['Pertemuan Bulan Ini', $jurnalBulanIni, 'success', 'fa-clipboard-list', route('bk.journals.index')],
             ['Kasus Dalam Proses', $kasusProses, 'danger', 'fa-hourglass-half', route('bk.journals.index', ['status' => 'proses'])],
+            ['Perlu Ditinjau (Perkembangan)', $perluPerhatian, 'info', 'fa-seedling', route('bk.perkembangan.index')],
         ];
     @endphp
     @foreach($cards as [$label, $value, $color, $icon, $url])
-        <div class="col-xl-3 col-md-6 mb-4">
+        <div class="col-xl col-md-6 mb-4">
             <a href="{{ $url }}" class="text-decoration-none">
                 <div class="card border-left-{{ $color }} shadow h-100 py-2">
                     <div class="card-body">

@@ -53,6 +53,11 @@ class Student extends Model
         return $this->hasMany(AsesmenHasil::class);
     }
 
+    public function perkembangan(): HasMany
+    {
+        return $this->hasMany(Perkembangan::class);
+    }
+
     public function materiHasils(): HasMany
     {
         return $this->hasMany(MateriHasil::class);

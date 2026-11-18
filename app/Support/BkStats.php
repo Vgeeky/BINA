@@ -26,6 +26,7 @@ class BkStats
                 ->where('status', 'proses')->count(),
             'perBidang' => CounselingJournal::selectRaw('bidang, count(*) as total')
                 ->groupBy('bidang')->pluck('total', 'bidang'),
+            'perluPerhatian' => \App\Models\Perkembangan::perluPerhatian()->count(),
             'terbaru' => self::terbaruPerSiswa(6),
         ];
     }

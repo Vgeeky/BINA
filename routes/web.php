@@ -20,7 +20,10 @@ use App\Http\Controllers\Bk\MateriController as BkMateriController;
 use App\Http\Controllers\Bk\SoalController;
 use App\Http\Controllers\Bk\AkunSiswaController;
 use App\Http\Controllers\FotoSiswaController;
+use App\Http\Controllers\BerkasMateriController;
 use App\Http\Controllers\Siswa\AsesmenController;
+use App\Http\Controllers\Siswa\PerkembanganController as SiswaPerkembanganController;
+use App\Http\Controllers\Bk\PerkembanganController as BkPerkembanganController;
 use App\Http\Controllers\Siswa\MateriController as SiswaMateriController;
 
 /*
@@ -122,6 +125,10 @@ Route::middleware(['auth', 'role:admin,guru'])
         Route::post('students/{student}/akun', [AkunSiswaController::class, 'store'])->name('students.akun');
         Route::post('students/{student}/akun-ortu', [AkunSiswaController::class, 'ortu'])->name('students.akun-ortu');
 
+        // Perkembangan siswa setelah konseling (diisi siswa, ditinjau guru BK)
+        Route::get('perkembangan', [BkPerkembanganController::class, 'index'])->name('perkembangan.index');
+        Route::put('perkembangan/{perkembangan}/tinjau', [BkPerkembanganController::class, 'tinjau'])->name('perkembangan.tinjau');
+
         // Materi bimbingan + soal latihan (tampil di halaman siswa bila berstatus terbit)
         Route::resource('materi', BkMateriController::class)->parameters(['materi' => 'materi']);
         Route::post('materi/{materi}/soal', [SoalController::class, 'store'])->name('materi.soal.store');
@@ -155,6 +162,10 @@ Route::middleware(['auth', 'role:siswa'])
         Route::post('foto', [SiswaController::class, 'simpanFoto'])->name('foto.store');
         Route::delete('foto', [SiswaController::class, 'hapusFoto'])->name('foto.destroy');
 
+        // Perkembangan setelah konseling
+        Route::get('perkembangan', [SiswaPerkembanganController::class, 'index'])->name('perkembangan.index');
+        Route::post('perkembangan', [SiswaPerkembanganController::class, 'store'])->name('perkembangan.store');
+
         // Asesmen: karir, majemuk, kepribadian
         Route::get('asesmen', [AsesmenController::class, 'index'])->name('asesmen.index');
         Route::get('asesmen/{jenis}', [AsesmenController::class, 'show'])->name('asesmen.show');
@@ -173,6 +184,10 @@ Route::middleware('auth')->group(function () {
     Route::get('ganti-sandi', [SiswaController::class, 'sandiEdit'])->name('sandi.edit');
     Route::put('ganti-sandi', [SiswaController::class, 'sandiUpdate'])->name('sandi.update');
 });
+
+// Lampiran materi (privat, diperiksa per peran)
+Route::middleware('auth')->get('berkas-materi/{berkas}', [BerkasMateriController::class, 'unduh'])->name('materi.berkas');
+Route::middleware(['auth', 'role:admin,guru'])->delete('berkas-materi/{berkas}', [BerkasMateriController::class, 'hapus'])->name('materi.berkas.hapus');
 
 // Foto siswa (privat, diperiksa per peran)
 Route::middleware('auth')->get('foto-siswa/{student}', [FotoSiswaController::class, 'show'])->name('foto.siswa');

@@ -23,6 +23,14 @@
     </div>
 @endunless
 
+@if($punyaKonseling)
+    <div class="alert alert-light border d-flex justify-content-between align-items-center flex-wrap">
+        <span><i class="fas fa-seedling text-success mr-1"></i>
+            {{ $terakhirIsi ? 'Terakhir kamu melaporkan perkembangan pada ' . $terakhirIsi->translatedFormat('d M Y') . '.' : 'Setelah konseling, ceritakan bagaimana perkembanganmu.' }}</span>
+        <a href="{{ route('siswa.perkembangan.index') }}" class="btn btn-sm btn-success mt-2 mt-md-0">Isi Perkembangan</a>
+    </div>
+@endif
+
 <div class="row">
     <div class="col-lg-6 mb-4">
         <div class="card shadow h-100">

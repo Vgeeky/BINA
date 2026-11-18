@@ -17,6 +17,20 @@
     </div>
 </div>
 
+@if($materi->berkas->isNotEmpty())
+    <div class="card shadow mb-4">
+        <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Berkas Materi</h6></div>
+        <div class="list-group list-group-flush">
+            @foreach($materi->berkas as $b)
+                <a href="{{ route('materi.berkas', $b) }}" @if($b->ekstensi === 'pdf') target="_blank" @endif class="list-group-item list-group-item-action d-flex align-items-center">
+                    <i class="fas {{ $b->ikon[0] }} fa-lg text-{{ $b->ikon[1] }} mr-3"></i>
+                    <span class="text-break">{{ $b->nama_asli }}<br><small class="text-muted">{{ strtoupper($b->ekstensi) }} · {{ $b->ukuran_label }} · {{ $b->ekstensi === 'pdf' ? 'buka' : 'unduh' }}</small></span>
+                </a>
+            @endforeach
+        </div>
+    </div>
+@endif
+
 @if($materi->soals->isNotEmpty())
     <div class="card shadow mb-5" id="latihan">
         <div class="card-header py-3 d-flex justify-content-between align-items-center">

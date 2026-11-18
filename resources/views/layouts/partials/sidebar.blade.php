@@ -24,6 +24,9 @@
         <li class="nav-item {{ request()->routeIs('siswa.data') ? 'active' : '' }}">
             <a class="nav-link" href="{{ route('siswa.data') }}"><i class="fas fa-fw fa-id-card"></i><span>Data Pribadi</span></a>
         </li>
+        <li class="nav-item {{ request()->routeIs('siswa.perkembangan.*') ? 'active' : '' }}">
+            <a class="nav-link" href="{{ route('siswa.perkembangan.index') }}"><i class="fas fa-fw fa-seedling"></i><span>Perkembangan Saya</span></a>
+        </li>
         <li class="nav-item {{ request()->routeIs('siswa.asesmen.*') ? 'active' : '' }}">
             <a class="nav-link" href="{{ route('siswa.asesmen.index') }}"><i class="fas fa-fw fa-clipboard-check"></i><span>Asesmen Diri</span></a>
         </li>
@@ -46,6 +49,12 @@
             <a class="nav-link" href="{{ route('bk.journals.index') }}">
                 <i class="fas fa-fw fa-clipboard-list"></i>
                 <span>Jurnal Konseling</span>
+            </a>
+        </li>
+        <li class="nav-item {{ request()->routeIs('bk.perkembangan.*') ? 'active' : '' }}">
+            <a class="nav-link" href="{{ route('bk.perkembangan.index') }}">
+                <i class="fas fa-fw fa-seedling"></i>
+                <span>Perkembangan Siswa</span>
             </a>
         </li>
         <li class="nav-item {{ request()->routeIs('bk.materi.*', 'bk.soal.*') ? 'active' : '' }}">

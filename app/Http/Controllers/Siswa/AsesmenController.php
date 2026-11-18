@@ -37,27 +37,17 @@ class AsesmenController extends Controller
         $student = $this->siswa($request);
         abort_unless(Asesmen::ada($jenis), 404);
 
-        $n = Asesmen::jumlahButir($jenis);
-        $request->validate([
-            'jawaban' => ['required', 'array'],
-            'jawaban.*' => ['in:1,2,3,4'],
-        ], ['jawaban.required' => 'Jawab semua pernyataan terlebih dahulu.']);
-
-        $jawaban = collect($request->input('jawaban'))->mapWithKeys(fn ($v, $k) => [(int) $k => (int) $v])
-            ->filter(fn ($v, $k) => $k >= 1 && $k <= $n);
-
-        if ($jawaban->count() < $n) {
-            return back()->withInput()->withErrors([
-                'jawaban' => 'Masih ada ' . ($n - $jawaban->count()) . ' pernyataan yang belum dijawab.',
-            ]);
+        [$jawaban, $galat] = Asesmen::periksa($jenis, $request->input('jawaban'));
+        if ($galat) {
+            return back()->withInput()->withErrors(['jawaban' => $galat]);
         }
 
-        $hitung = Asesmen::nilai($jenis, $jawaban->all());
+        $hitung = Asesmen::nilai($jenis, $jawaban);
 
         AsesmenHasil::create([
             'student_id' => $student->id,
             'jenis' => $jenis,
-            'jawaban' => $jawaban->all(),
+            'jawaban' => $jawaban,
             'skor' => $hitung['skor'],
             'ringkasan' => $hitung['ringkasan'],
         ]);

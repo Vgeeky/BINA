@@ -24,9 +24,34 @@
 
 <div class="row">
     <div class="col-lg-7 mb-4">
+        @if(filled($materi->isi))
+            <div class="card shadow mb-4">
+                <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Catatan untuk Siswa</h6></div>
+                <div class="card-body" style="line-height:1.7">{!! nl2br(e($materi->isi)) !!}</div>
+            </div>
+        @endif
+
         <div class="card shadow mb-4">
-            <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Isi Materi</h6></div>
-            <div class="card-body" style="line-height:1.7">{!! nl2br(e($materi->isi)) !!}</div>
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">Lampiran Berkas ({{ $materi->berkas->count() }})</h6>
+                <a href="{{ route('bk.materi.edit', $materi) }}" class="small">+ Tambah</a>
+            </div>
+            <div class="list-group list-group-flush">
+                @forelse($materi->berkas as $b)
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <a href="{{ route('materi.berkas', $b) }}" target="_blank" class="text-break">
+                            <i class="fas {{ $b->ikon[0] }} text-{{ $b->ikon[1] }} mr-2"></i>{{ $b->nama_asli }}
+                            <small class="text-muted">· {{ $b->ukuran_label }}</small>
+                        </a>
+                        <form method="POST" action="{{ route('materi.berkas.hapus', $b) }}" class="ml-2" onsubmit="return confirm('Hapus berkas ini?')">
+                            @csrf @method('DELETE')
+                            <button class="btn btn-sm btn-outline-danger" aria-label="Hapus berkas"><i class="fas fa-trash"></i></button>
+                        </form>
+                    </div>
+                @empty
+                    <div class="list-group-item text-center text-muted py-3">Belum ada berkas. Tambahkan lewat tombol Ubah.</div>
+                @endforelse
+            </div>
         </div>
 
         <div class="card shadow">

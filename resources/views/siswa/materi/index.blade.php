@@ -19,6 +19,7 @@
                     <p class="small text-muted">{{ $m->ringkasan ?: \Illuminate\Support\Str::limit(strip_tags($m->isi), 110) }}</p>
                     <div class="mt-auto d-flex justify-content-between align-items-center">
                         <a href="{{ route('siswa.materi.show', $m) }}" class="btn btn-primary btn-sm">Baca</a>
+                        @if($m->berkas_count) <span class="small text-muted"><i class="fas fa-paperclip"></i> {{ $m->berkas_count }} berkas</span> @endif
                         @if($m->soals_count)
                             @if($h)
                                 <span class="small"><i class="fas fa-check-circle text-success"></i> Nilai {{ $h->nilai }}</span>

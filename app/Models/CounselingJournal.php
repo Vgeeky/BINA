@@ -26,6 +26,11 @@ class CounselingJournal extends Model
         return $this->belongsTo(Student::class);
     }
 
+    public function perkembangan(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Perkembangan::class, 'journal_id');
+    }
+
     public function guru(): BelongsTo
     {
         return $this->belongsTo(User::class, 'guru_id');

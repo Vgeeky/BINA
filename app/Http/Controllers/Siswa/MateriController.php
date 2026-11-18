@@ -16,7 +16,7 @@ class MateriController extends Controller
     {
         $student = $this->siswa($request);
 
-        $materi = Materi::untukSiswa($student)->withCount('soals')->latest('id')->get();
+        $materi = Materi::untukSiswa($student)->withCount(['soals', 'berkas'])->latest('id')->get();
 
         return view('siswa.materi.index', [
             'materi' => $materi,
@@ -30,7 +30,7 @@ class MateriController extends Controller
         $this->boleh($student, $materi);
 
         return view('siswa.materi.show', [
-            'materi' => $materi->load('soals'),
+            'materi' => $materi->load(['soals', 'berkas']),
             'hasil' => $student->materiHasils()->where('materi_id', $materi->id)->first(),
         ]);
     }
