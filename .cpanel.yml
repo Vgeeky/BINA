@@ -1,0 +1,10 @@
+---
+deployment:
+  tasks:
+    - export REPO=/home/binaband/repositories/BINA
+    - export APP=/home/binaband/laravel_app
+    - export WEB=/home/binaband/public_html
+    - /bin/mkdir -p $APP
+    - /usr/bin/rsync -a --exclude='.git' --exclude='.env' --exclude='/storage' --exclude='/vendor' --exclude='/node_modules' --exclude='/public' --exclude='.cpanel.yml' $REPO/ $APP/
+    - /usr/bin/rsync -a --ignore-existing $REPO/storage/ $APP/storage/
+    - /usr/bin/rsync -a --exclude='index.php' $REPO/public/ $WEB/
